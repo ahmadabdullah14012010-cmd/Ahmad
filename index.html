@@ -1,0 +1,133 @@
+index. html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meledak Karena Emosi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0D0D0D',
+                        blue: '#1E90FF',
+                        pink: '#FF69B4',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px #1E90FF, 0 0 20px #FF69B4;
+            }
+            .btn-glow {
+                box-shadow: 0 0 15px 5px rgba(30, 144, 255, 0.6);
+            }
+            .btn-glow-pink {
+                box-shadow: 0 0 15px 5px rgba(255, 105, 180, 0.6);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark font-poppins min-h-screen flex items-center justify-center overflow-hidden relative">
+
+    <!-- Background Animation/Effect -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,144,255,0.1)_0%,_transparent_50%),radial-gradient(circle_at_center,_rgba(255,105,180,0.1)_0%,_transparent_50%)]"></div>
+
+    <!-- Sticker/Icon -->
+    <div class="absolute top-10 left-10 text-6xl text-blue/30 animate-pulse">
+        <i class="fa-solid fa-bomb"></i>
+    </div>
+    <div class="absolute bottom-10 right-10 text-6xl text-pink/30 animate-bounce">
+        <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+    <div class="absolute top-1/2 right-20 text-5xl text-blue/20 hidden md:block">
+        <i class="fa-solid fa-volcano"></i>
+    </div>
+    <div class="absolute bottom-1/3 left-20 text-5xl text-pink/20 hidden md:block">
+        <i class="fa-solid fa-face-angry"></i>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainBox" class="bg-black/60 backdrop-blur-md p-8 md:p-12 rounded-2xl border-2 border-blue/50 w-[90%] max-w-lg text-center transition-all duration-500 relative z-10">
+        
+        <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-extrabold text-white mb-4 text-shadow">
+            <span class="text-blue">Mau</span> <span class="text-pink">Meledak?</span>
+        </h1>
+        
+        <p class="text-gray-300 mb-8 text-lg">
+            Emosi kamu sudah di ubun-ubun? Keluarin semuanya, jangan dipendam! 💥😤
+        </p>
+
+        <div id="questionBox" class="block">
+            <h2 class="text-white text-xl mb-6">Apakah kamu siap untuk LEGA?</h2>
+            <div class="flex justify-center items-center gap-6 relative h-24">
+                <button id="btnYes" class="px-8 py-4 rounded-full text-white font-bold text-lg bg-blue hover:scale-110 transition-all duration-300 btn-glow">
+                    MAU 💙
+                </button>
+                <button id="btnNo" class="px-8 py-4 rounded-full text-white font-bold text-lg bg-pink hover:bg-pink/80 transition-all duration-300 btn-glow-pink absolute">
+                    TIDAK 💗
+                </button>
+            </div>
+        </div>
+
+        <div id="resultBox" class="hidden">
+            <div class="text-8xl mb-4">
+                <i class="fa-solid fa-explosion text-blue animate-spin"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-pink mb-4">BOOM! 💥💖</h2>
+            <p class="text-white text-base leading-relaxed mb-6">
+                Bagus! Menangis, teriak, atau marah itu bukan kelemahan. Itu cara tubuhmu membersihkan beban berat. <br><br>
+                <span class="text-blue font-bold">Kamu manusia, bukan robot. Wajar kalau capek, wajar kalau meledak. Setelah ini, tarik napas dan tenang ya... Kamu kuat! 🤗💙</span>
+            </p>
+            <button onclick="location.reload()" class="mt-4 px-6 py-2 bg-pink rounded-full text-white hover:bg-white hover:text-dark transition-colors">
+                Ulangi Lagi
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const questionBox = document.getElementById('questionBox');
+        const resultBox = document.getElementById('resultBox');
+
+        // Fungsi untuk mengacak posisi tombol Tidak
+        btnNo.addEventListener('mouseover', function() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+
+            // Hitung posisi random tapi tetap di layar
+            let randomX = Math.floor(Math.random() * (windowWidth - btnWidth - 100)) + 50;
+            let randomY = Math.floor(Math.random() * (windowHeight - btnHeight - 100)) + 50;
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        });
+
+        // Jika klik tombol Mau
+        btnYes.addEventListener('click', function() {
+            questionBox.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+            // Efek ledakan sederhana
+            document.body.style.backgroundColor = '#1E90FF';
+            setTimeout(() => {
+                document.body.style.backgroundColor = '#0D0D0D';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
