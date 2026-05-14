@@ -1,0 +1,97 @@
+index.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelompok 6 - Manipulasi Elemen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#165DFF',
+                        aksen: '#FF2EAA',
+                        gelap: '#121212'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .konten-rapi {
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            .bayangan-lembut {
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br dari-gelap ke-[#1E1E1E] min-h-screen flex flex-col items-center py-8 px-4 overflow-x-hidden">
+
+    <!-- Judul Tugas -->
+    <div class="text-center mb-8">
+        <h1 class="text-[clamp(1.5rem,3vw,2.7rem)] font-bold text-transparent bg-clip-text bg-gradient-to-r dari-utama ke-aksen mb-2">
+            KELOMPOK 6 ✨
+        </h1>
+        <p class="text-gray-300 text-lg">Manipulasi Elemen : Beban Pikiran</p>
+    </div>
+
+    <!-- Kotak Yang Akan Bergerak Sesuai Berat Beban -->
+    <div id="kotakBeban" class="w-72 h-24 bg-gradient-to-r dari-utama/90 ke-aksen/90 rounded-lg bayangan-lembut flex items-center justify-center fixed top-[20%] transisi-semua durasi-300 mudah-mulai">
+        <p class="text-white font-semibold text-lg"><i class="fa fa-cube mr-2"></i>KOTAK BEBAN</p>
+    </div>
+
+    <!-- Kolom Penulisan -->
+    <div class="w-full max-w-lg bg-white/5 backdrop-blur-md border border-white/10 rounded-xl bayangan-lembut p-5 mt-[40vh]">
+        <label for="masukanTeks" class="flex items-center gap-2 text-gray-200 font-medium mb-3">
+            <i class="fa fa-pencil-square-o text-aksen text-xl"></i>
+            Tuliskan Beban Pikiranmu Disini :
+        </label>
+        <textarea 
+            id="masukanTeks" 
+            class="w-full p-4 rounded-lg bg-gelap/60 border border-utama/30 fokus:border-aksen fokus:keluaran-tidak-ada text-gray-100 h-36 resize-none transisi-semua durasi-200"
+            placeholder="Semakin panjang tulisan yang kamu ketik, kotak di atas akan semakin turun ke bawah karena terasa semakin berat bebannya... Jika dihapus, kotak akan naik kembali ke atas😉"></textarea>
+
+        <div class="mt-4 p-3 bg-utama/10 border-l-4 border-utama rounded-r-lg">
+            <p class="text-sm text-gray-300 konten-rapi">
+                💡 Penjelasan Sistem : Panjang kalimat = Berat beban. Jumlah huruf yang diketik akan dihitung secara otomatis, lalu diubah menjadi jarak turunnya kotak tersebut. Semakin banyak huruf, semakin jauh posisinya turun ke bawah.
+            </p>
+        </div>
+    </div>
+
+    <footer class="mt-10 text-gray-500 text-sm text-center">
+        Dibuat untuk tugas mata pelajaran Pengodean • Kelompok 6
+    </footer>
+
+
+    <script>
+        // Ambil unsur yang dibutuhkan
+        const kolomTulis = document.getElementById('masukanTeks');
+        const kotak = document.getElementById('kotakBeban');
+        let posisiAwal = 20; // Posisi awal kotak dalam satuan persen (%)
+
+        // Jalankan fungsi setiap kali ada perubahan tulisan
+        kolomTulis.addEventListener('input', fungsiBeban => {
+            let isiTulisan = kolomTulis.value;
+            let jumlahHuruf = isiTulisan.length;
+
+            // Rumusnya : Makin banyak huruf, makin besar angka penambahannya -> makin turun posisinya
+            // Batasnya saya atur sampai 70% agar tidak keluar layar
+            let jarakTurun = Math.min(posisiAwal + (jumlahHuruf / 2), 70);
+
+            // Terapkan posisi baru ke kotak
+            kotak.style.top = jarakTurun + '%';
+        })
+    </script>
+
+</body>
+</html>
